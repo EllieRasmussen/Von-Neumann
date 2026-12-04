@@ -113,11 +113,11 @@ func fund_solids(num_projects: int) -> void:
 		
 		var resource_per_project: float = Globals.factory_funding_amount / num_projects
 		pool_solids -= Globals.factory_funding_amount
+		funded_solids.emit(resource_per_project)
 		for type in active_buildables.keys():
 			if Globals.build_costs[type][0] > 0:
 				active_buildables[type][0] += resource_per_project
 				try_build(type)
-		funded_solids.emit(resource_per_project)
 		funding_solids = pool_solids >= Globals.factory_funding_amount and get_num_buildables_needing(0) > 0
 
 
@@ -127,6 +127,7 @@ func fund_liquids(num_projects: int) -> void:
 	funding_liquids = true
 	
 	while(funding_liquids):
+		print("funding liquids")
 		var timer: float = 0
 		while(timer < Globals.factory_funding_interval):
 			timer += Globals.deltaTime
@@ -136,11 +137,11 @@ func fund_liquids(num_projects: int) -> void:
 		
 		var resource_per_project: float = Globals.factory_funding_amount / num_projects
 		pool_liquids -= Globals.factory_funding_amount
+		funded_liquids.emit(resource_per_project)
 		for type in active_buildables.keys():
 			if Globals.build_costs[type][1] > 0:
 				active_buildables[type][1] += resource_per_project
 				try_build(type)
-		funded_liquids.emit(resource_per_project)
 		funding_liquids = pool_liquids >= Globals.factory_funding_amount and get_num_buildables_needing(1) > 0
 
 var funding_gasses: bool = false
@@ -157,21 +158,17 @@ func fund_gasses(num_projects: int) -> void:
 		
 		var resource_per_project: float = Globals.factory_funding_amount / num_projects
 		pool_gasses -= Globals.factory_funding_amount
+		funded_gasses.emit(resource_per_project)
 		for type in active_buildables.keys():
 			if Globals.build_costs[type][2] > 0:
 				active_buildables[type][2] += resource_per_project
 				try_build(type)
-		funded_gasses.emit(resource_per_project)
 		funding_gasses = pool_gasses >= Globals.factory_funding_amount and get_num_buildables_needing(2) > 0
 
 func try_build(pBuildableType: int) -> void:
 	if not active_buildables.has(pBuildableType):
 		return
 	if active_buildables[pBuildableType][0] >= Globals.build_costs[pBuildableType][0] and active_buildables[pBuildableType][1] >= Globals.build_costs[pBuildableType][1] and active_buildables[pBuildableType][2] >= Globals.build_costs[pBuildableType][2]:
-		active_buildables[pBuildableType] -= Globals.build_costs[pBuildableType]
-		pool_solids += active_buildables[pBuildableType][0]
-		pool_liquids += active_buildables[pBuildableType][1]
-		pool_gasses += active_buildables[pBuildableType][2]
 		active_buildables[pBuildableType] = Vector3.ZERO
 		
 		if pBuildableType == 0:

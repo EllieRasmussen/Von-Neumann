@@ -31,6 +31,7 @@ var factory: Factory:
 		factory.pool_solids_changed.connect(update_pool_solids)
 		factory.pool_liquids_changed.connect(update_pool_liquids)
 		factory.pool_gasses_changed.connect(update_pool_gasses)
+		
 		update_factory_panel()
 
 func _ready() -> void:
@@ -99,6 +100,19 @@ func toggle_buildable_active(pBuildable: Buildable) -> void:
 				factory.created_factory.disconnect(pBuildable.update_prg_liquids)
 				factory.created_factory.disconnect(pBuildable.update_prg_gasses)
 
+func update_fund_solids(pProgress: float) -> void:
+	prg_fund_solids.max_value = Globals.factory_funding_interval
+	prg_fund_solids.value = pProgress
+	
+func update_fund_liquids(pProgress: float) -> void:
+	prg_fund_liquids.max_value = Globals.factory_funding_interval
+	prg_fund_liquids.value = pProgress
+	
+func update_fund_gasses(pProgress: float) -> void:
+	prg_fund_gasses.max_value = Globals.factory_funding_interval
+	prg_fund_gasses.value = pProgress
+	
+	
 func update_pool_solids() -> void:
 	prg_solids.value = factory.pool_solids
 	prg_solids.max_value = Globals.max_solids
@@ -114,36 +128,6 @@ func update_pool_gasses() -> void:
 	prg_gasses.max_value = Globals.max_gasses
 	lbl_gasses.text = str("%.2f" % factory.pool_gasses) + " / " + str("%.2f" % Globals.max_gasses)
 
+
 func update_factory_panel() -> void:
 	lbl_fund.text = "Allocating " + str("%.2f"%Globals.factory_funding_amount)+" every "+str("%.2f"%Globals.factory_funding_interval)+" seconds"
-
-
-func update_fund_solids(pProgress: float) -> void:
-	prg_fund_solids.max_value = Globals.factory_funding_interval
-	prg_fund_solids.value = pProgress
-	
-func update_fund_liquids(pProgress: float) -> void:
-	prg_fund_liquids.max_value = Globals.factory_funding_interval
-	prg_fund_liquids.value = pProgress
-	
-func update_fund_gasses(pProgress: float) -> void:
-	prg_fund_gasses.max_value = Globals.factory_funding_interval
-	prg_fund_gasses.value = pProgress
-
-func _on_btn_make_drills_toggled(toggled_on: bool) -> void:
-	if factory != null:
-		factory.making_extractors = toggled_on
-		update_factory_panel()
-
-func _on_btn_make_probes_toggled(toggled_on: bool) -> void:
-	if factory != null:
-		factory.making_probes = toggled_on
-		update_factory_panel()
-
-
-func _on_option_button_item_selected(index: int) -> void:
-	factory.set_project_0(index)
-
-
-func _on_option_button_2_item_selected(index: int) -> void:
-	factory.set_project_1(index)

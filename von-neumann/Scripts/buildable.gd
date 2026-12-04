@@ -99,7 +99,10 @@ func prg_solids_set_max(pMax: Vector3) -> void:
 func update_prg_liquids(pAmount: float) -> void:
 	if pAmount == 0:
 		prg_liquids.value = 0
+		print("update liquids with 0 resource reached")
+		print(prg_liquids.value)
 		return
+	print("added " + str(pAmount) + " to liquids")
 	prg_liquids.value += pAmount
 func prg_liquids_set_max(pMax: Vector3) -> void:
 	prg_liquids.max_value = pMax[1]
