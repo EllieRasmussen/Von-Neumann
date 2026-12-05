@@ -38,6 +38,7 @@ signal factory_deselected
 signal created_extractor
 signal created_scanner
 signal created_factory
+signal created_science
 
 
 
@@ -180,6 +181,9 @@ func try_build(pBuildableType: int) -> void:
 		elif pBuildableType == 2:
 			created_factory.emit()
 			print("Created Factory!")
+		elif pBuildableType == 3:
+			created_science.emit()
+			print("Created Science")
 
 func receive_cargo(pCargo: Cargo) -> void:
 	var num_buildables_using_type: int = get_num_buildables_needing(pCargo.type)

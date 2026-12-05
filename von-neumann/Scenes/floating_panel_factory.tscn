@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://biw83h4omu5u"]
+[gd_scene load_steps=16 format=3 uid="uid://biw83h4omu5u"]
 
 [ext_resource type="Script" uid="uid://cytr4qcb7hc1a" path="res://Scripts/floating_panel_factory.gd" id="1_377dm"]
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://Themes/Classic95/Classic95.tres" id="2_cd1pq"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cn7up1lb184he" path="res://Images/probe0.png" id="9_vk24o"]
 [ext_resource type="Texture2D" uid="uid://cp012di45rebm" path="res://Images/Resource imgs/gasses.png" id="10_377dm"]
 [ext_resource type="PackedScene" uid="uid://bh6swu5ww5y8l" path="res://Scenes/Buildable.tscn" id="10_o3puc"]
+[ext_resource type="Texture2D" uid="uid://c3w841cw8kb2b" path="res://Images/science.png" id="14_uu6n1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_377dm"]
 size = Vector2(696, 34)
@@ -32,7 +33,7 @@ lbl_fund = NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/lbl_n
 factory_sprite = NodePath("PanelContainer/VBoxContainer/panel_root/TextureRect")
 grid_active_buildables = NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Active Buildables")
 grid_inactive_buildables = NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables")
-buildables = [NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables/Buildable_Drill"), NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables/Buildable_Scanner"), NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables/Buildable_Factory")]
+buildables = [NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables/Buildable_Drill"), NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables/Buildable_Scanner"), NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables/Buildable_Factory"), NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables/Buidable_Science")]
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 offset_right = 734.0
@@ -296,15 +297,6 @@ popup/item_2/text = "Factory Probe"
 popup/item_2/icon = ExtResource("3_vk24o")
 popup/item_2/id = 2
 
-[node name="Grid Container Active Buildables" type="GridContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-columns = 4
-
-[node name="MarginContainer8" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-
 [node name="Grid Container Inactive Buildables" type="GridContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
@@ -334,6 +326,22 @@ buildable_type = 2
 sprite = ExtResource("3_vk24o")
 buildable_name = "Factory"
 active = false
+
+[node name="Buidable_Science" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables" instance=ExtResource("10_o3puc")]
+layout_mode = 2
+buildable_type = 3
+sprite = ExtResource("14_uu6n1")
+buildable_name = "Science"
+active = false
+
+[node name="MarginContainer8" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="Grid Container Active Buildables" type="GridContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+columns = 4
 
 [node name="MarginContainer5" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
 custom_minimum_size = Vector2(0, 16)

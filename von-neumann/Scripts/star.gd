@@ -6,11 +6,15 @@ const Extractor = preload("res://Scripts/extractor.gd")
 var hostility: float
 
 var viewport_planets: SubViewport
+var viewport_stars: SubViewport
 
 var planets: Array[Planet]
 var factory: Factory
 var extractors: Array[Extractor]
 var cargo: Array[Cargo]
+
+var travellers_scanner: Dictionary[Sprite2D,Star]
+var travellers_factory: Dictionary[Sprite2D,Star]
 
 signal star_hovered
 signal star_dehovered
@@ -56,6 +60,25 @@ func _process(delta: float) -> void:
 	if factory != null:
 		factory.update_position(delta)
 		factory.update_factory()
+		
+	# T -> TRAVELLER, I'M NOT A FAN OF IT EITHER
+	for t_scanner: Sprite2D in travellers_scanner.keys():
+		if move_traveller(t_scanner,travellers_scanner[t_scanner]):
+			print("scanned star")
+			t_scanner.queue_free()
+			travellers_scanner.erase(t_scanner)
+			
+	for t_factory: Sprite2D in travellers_factory.keys():
+		if move_traveller(t_factory, travellers_factory[t_factory]):
+			print("enfactorified star")
+			t_factory.queue_free()
+			travellers_factory.erase(t_factory)
+
+func move_traveller(pTraveller: Sprite2D, pTargetStar: Star) -> bool:
+	var to_target: Vector2 = pTargetStar.position - pTraveller.position
+	pTraveller.position += to_target.normalized() * Globals.scanner_probe_speed
+	return to_target.length_squared() < 500
+	
 
 func create_planets(max_planets: int, planet_spawn_chance: float) -> void:
 	for p in max_planets:
@@ -112,30 +135,44 @@ func get_adjacent_stars() -> Array[Star]:
 			arr.append(game_manager.stars[s])
 	return arr
 
-func create_scanner() -> void:
-	var adj = get_adjacent_stars()
-	var closest: Star = null
+func create_traveller_scanner() -> void:
+	var closest: Star = get_closest_star()
+	
+	if closest != null:
+		var new_traveller_scanner = Sprite2D.new()
+		new_traveller_scanner.texture = load("res://Images/probe0.png")
+		viewport_stars.add_child(new_traveller_scanner)
+		new_traveller_scanner.position = position
+		travellers_scanner.set(new_traveller_scanner,closest)
+
+func create_traveller_factory() -> void:
+	var closest: Star = get_closest_star()
+	if closest != null:
+		var new_traveller_factory = Sprite2D.new()
+		new_traveller_factory.texture = load("res://Images/factory/Factory-1.png")
+		viewport_stars.add_child(new_traveller_factory)
+		new_traveller_factory.position = position
+		travellers_factory.set(new_traveller_factory,closest)
+
+func get_closest_star() -> Star:
+	var adj = game_manager.get_stars_adjacent_to(self)
+	var closest_index: int = 0
 	var min_dist: float = Globals.scanner_probe_travel_dist
 	for a in adj.size():
 		if adj[a].factory == null:
 			var dist_between: float = (adj[a].position - position).length_squared()
 			if dist_between < min_dist:
 				min_dist = dist_between
-				closest = adj[a]
-			
-	
-	if closest != null:
-		var new_probe = Probe.new()
-		new_probe.probe_type = 0
-		new_probe.travel(position, closest)
-		add_child(new_probe)
+				closest_index = a
+	return adj[closest_index]
 
 func create_factory() -> void:
 	set_active(true)
 	
 	factory = Factory.new()
 	factory.created_extractor.connect(create_extractor)
-	factory.created_scanner.connect(create_scanner)
+	factory.created_scanner.connect(create_traveller_scanner)
+	factory.created_factory.connect(create_traveller_factory)
 	factory.set_orbit(Globals.factory_orbital_radius,Globals.factory_orbital_radius,
 						Globals.factory_orbital_focus_dist,
 						0)

@@ -83,11 +83,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	for planet in panels_planet.keys():
 		lines_planet_to_panel[planet].set_point_position(0,planet.position)
-		lines_planet_to_panel[planet].set_point_position(1,panels_planet[planet].position)
+		lines_planet_to_panel[planet].set_point_position(1,panels_planet[planet].position + Vector2(50,50))
 	
 	if sel_factory != null:
 		line_factory_to_panel.set_point_position(0,sel_factory.position)
-		line_factory_to_panel.set_point_position(1,panel_factory_info.position)
+		line_factory_to_panel.set_point_position(1,panel_factory_info.position + Vector2(50,50))
 		
 	if sel_star != null:
 		for p in sel_star.planets.size():
@@ -99,7 +99,7 @@ func _process(_delta: float) -> void:
 var qt_root: Quad
 func star_gen() -> void:
 	qt_root = Quad.new()
-	qt_root.set_quad(-Globals.world_bound*1.5,-Globals.world_bound*1.5,Globals.world_bound*3,0,qt_root)
+	qt_root.set_quad(-Globals.world_bound*1.5,-Globals.world_bound*1.5,Globals.world_bound*3,0,qt_root,null)
 	#GENERATE POINTS AND RADII FOR CLUSTERS
 	var num_clusters: int = 10
 	var cluster_positions: Array[Vector2]
@@ -209,10 +209,15 @@ func create_star(pPos: Vector2) -> Star:
 	
 	
 	s.viewport_planets = viewport_planets
+	s.viewport_stars = viewport_stars
 	s.game_manager = self
 	
 	stars.append(s)
 	return s
+	
+func get_stars_adjacent_to(pStar: Star) -> Array[Star]:
+	#USES QUADTREE TO FIND ADJACENT STARS QUICKLY IDK HOW YET /\_(00-00)_/\
+	return []
 	
 func _on_sub_viewport_container_stars_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Click"):

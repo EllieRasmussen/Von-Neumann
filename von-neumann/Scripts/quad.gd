@@ -1,10 +1,11 @@
 extends Node2D
 class_name Quad
-var size
-var lvl
-var stars = []
-var children = []
-var root
+var size: float
+var lvl: int
+var stars: Array[Star]
+var parent: Quad
+var children: Array[Quad]
+var root: Quad
 
 var outline: Line2D
 func draw_outline() -> void:
@@ -19,11 +20,14 @@ func draw_outline() -> void:
 	Globals.viewport_stars.add_child(outline)
 
 #I WISH TO KILL PX AND PY AND ARISE POSITION IN ITS WAKE, BUT OH MY GOD HOW THE FUCK DOES THIS THING WORK? I MADE THIS IN LIKE APRIL. 
-func set_quad(px,py,pSize,plvl,pRoot) -> void:
+func set_quad(px,py,pSize:float,plvl:int,pRoot:Quad,pParent:Quad) -> void:
 	position = Vector2(px,py)
 	size = pSize
 	lvl = plvl
+	parent = pParent
 	root = pRoot
+
+
 
 func get_leaf_at(pos: Vector2) -> Quad:
 	#TOP LEFT
@@ -68,10 +72,10 @@ func add_star(pStar: Star, pRoot: Node2D) -> void:
 		var top_right = Quad.new()
 		var bottom_left = Quad.new()
 		var bottom_right = Quad.new()
-		top_left.set_quad(position.x,position.y,size/2,lvl+1,root)
-		top_right.set_quad(position.x+size/2,position.y,size/2,lvl+1,root)
-		bottom_left.set_quad(position.x,position.y+size/2,size/2,lvl+1,root)
-		bottom_right.set_quad(position.x+size/2,position.y+size/2,size/2,lvl+1,root)
+		top_left.set_quad(position.x,position.y,size/2,lvl+1,root,self)
+		top_right.set_quad(position.x+size/2,position.y,size/2,lvl+1,root,self)
+		bottom_left.set_quad(position.x,position.y+size/2,size/2,lvl+1,root,self)
+		bottom_right.set_quad(position.x+size/2,position.y+size/2,size/2,lvl+1,root,self)
 		children.append(top_left)
 		children.append(top_right)
 		children.append(bottom_left)

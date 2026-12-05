@@ -4,6 +4,8 @@ var viewport_stars: SubViewport #IF THIS IS STILL IN THE GAME AT LAUNCH THEN YOU
 
 var world_bound: float = 50000
 
+var science: int = 0
+
 
 # NOT A BIG FAN OF THIS BUT WE NEED A WAY TO STORE THE ARBITRARY DATA OF WHICH BUILDABLES COST WHAT AMOUNT OF WHICH RESOURCES
 # ECAH VECTOR3 REPRESENTS A COST AS (SOLIDS, LIQUIDS, GASSES)
@@ -13,6 +15,7 @@ var world_bound: float = 50000
 var build_costs: Array[Vector3] = [
 	Vector3(1,1,0),
 	Vector3(1,0,1),
+	Vector3(1,1,1),
 	Vector3(1,1,1)
 ]
 
@@ -31,10 +34,15 @@ func set_cost_factory(pCost: Vector3) -> void:
 	build_costs[2] = pCost
 	cost_factory_changed.emit(build_costs[2])
 
+signal cost_science_changed
+func set_cost_science(pCost: Vector3) -> void:
+	build_costs[3] = pCost
+
 func _ready():
 	set_cost_drill(Vector3(10,10,0))
 	set_cost_scanner(Vector3(10,0,10))
 	set_cost_factory(Vector3(10,10,10))
+	set_cost_science(Vector3(10,10,10))
 
 #STARS
 var star_adjacency_max = 2500

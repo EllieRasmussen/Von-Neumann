@@ -37,27 +37,25 @@ var factory: Factory:
 func _ready() -> void:
 	for b in buildables.size():
 		buildables[b].changed_active.connect(toggle_buildable_active.bind(buildables[b]))
+		buildables[b].prg_solids_set_max(Globals.build_costs[b])
+		buildables[b].prg_liquids_set_max(Globals.build_costs[b])
+		buildables[b].prg_gasses_set_max(Globals.build_costs[b])
 		if b == 0:
 			Globals.cost_drill_changed.connect(buildables[b].prg_solids_set_max)
 			Globals.cost_drill_changed.connect(buildables[b].prg_liquids_set_max)
 			Globals.cost_drill_changed.connect(buildables[b].prg_gasses_set_max)
-			buildables[b].prg_solids_set_max(Globals.build_costs[0])
-			buildables[b].prg_liquids_set_max(Globals.build_costs[0])
-			buildables[b].prg_gasses_set_max(Globals.build_costs[0])
 		elif b == 1:
 			Globals.cost_scanner_changed.connect(buildables[b].prg_solids_set_max)
 			Globals.cost_scanner_changed.connect(buildables[b].prg_liquids_set_max)
 			Globals.cost_scanner_changed.connect(buildables[b].prg_gasses_set_max)
-			buildables[b].prg_solids_set_max(Globals.build_costs[1])
-			buildables[b].prg_liquids_set_max(Globals.build_costs[1])
-			buildables[b].prg_gasses_set_max(Globals.build_costs[1])
 		elif b == 2: 
 			Globals.cost_factory_changed.connect(buildables[b].prg_solids_set_max)
 			Globals.cost_factory_changed.connect(buildables[b].prg_liquids_set_max)
 			Globals.cost_factory_changed.connect(buildables[b].prg_gasses_set_max)
-			buildables[b].prg_solids_set_max(Globals.build_costs[2])
-			buildables[b].prg_liquids_set_max(Globals.build_costs[2])
-			buildables[b].prg_gasses_set_max(Globals.build_costs[2])
+		elif b == 3:
+			Globals.cost_science_changed.connect(buildables[b].prg_solids_set_max)
+			Globals.cost_science_changed.connect(buildables[b].prg_liquids_set_max)
+			Globals.cost_science_changed.connect(buildables[b].prg_gasses_set_max)
 
 func toggle_buildable_active(pBuildable: Buildable) -> void:
 	if pBuildable.active and factory != null:
@@ -79,6 +77,10 @@ func toggle_buildable_active(pBuildable: Buildable) -> void:
 			factory.created_factory.connect(pBuildable.update_prg_solids.bind(0))
 			factory.created_factory.connect(pBuildable.update_prg_liquids.bind(0))
 			factory.created_factory.connect(pBuildable.update_prg_gasses.bind(0))
+		elif pBuildable.buildable_type == 3:
+			factory.created_science.connect(pBuildable.update_prg_solids.bind(0))
+			factory.created_science.connect(pBuildable.update_prg_liquids.bind(0))
+			factory.created_science.connect(pBuildable.update_prg_gasses.bind(0))
 	else:
 		pBuildable.reparent(grid_inactive_buildables)
 		if factory != null:
@@ -99,6 +101,10 @@ func toggle_buildable_active(pBuildable: Buildable) -> void:
 				factory.created_factory.disconnect(pBuildable.update_prg_solids)
 				factory.created_factory.disconnect(pBuildable.update_prg_liquids)
 				factory.created_factory.disconnect(pBuildable.update_prg_gasses)
+			elif pBuildable.buildable_type == 3:
+				factory.created_science.disconnect(pBuildable.update_prg_solids)
+				factory.created_science.disconnect(pBuildable.update_prg_liquids)
+				factory.created_science.disconnect(pBuildable.update_prg_gasses)
 
 func update_fund_solids(pProgress: float) -> void:
 	prg_fund_solids.max_value = Globals.factory_funding_interval
