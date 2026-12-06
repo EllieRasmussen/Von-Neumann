@@ -27,7 +27,43 @@ func set_quad(px,py,pSize:float,plvl:int,pRoot:Quad,pParent:Quad) -> void:
 	parent = pParent
 	root = pRoot
 
-
+func get_stars_within_range(star_position: Vector2, radius: float) -> Array[Star]:
+	var test_x: float = star_position.x
+	var test_y: float = star_position.y
+	
+	if star_position.x < position.x:
+		test_x = position.x
+	elif star_position.x > position.x + size:
+		test_x = position.x + size
+	
+	if star_position.y < position.y:
+		test_y = position.y
+	elif star_position.y > position.y + size:
+		test_y = position.y + size
+	
+	#FIND DISTANCE TO CLOSEST EDGES
+	var distX: float = pow(star_position.x - test_x,2)
+	var distY: float = pow(star_position.y - test_y,2)
+	
+	#CALCULATE BOOL INTERSECTS
+	var intersects: bool = distX + distY <= pow(radius,2)
+	
+	if not intersects:
+		return []
+	elif children.size() == 0:
+		var adj: Array[Star]
+		for s in stars.size():
+			var to_other_star: Vector2 = stars[s].position - star_position
+			if pow(to_other_star.x,2) + pow(to_other_star.y,2) <= pow(radius,2):
+				adj.append(stars[s])
+		return adj
+	else:
+		var stars_in_range: Array[Star]
+		stars_in_range.append_array(children[0].get_stars_within_range(star_position,radius))
+		stars_in_range.append_array(children[1].get_stars_within_range(star_position,radius))
+		stars_in_range.append_array(children[2].get_stars_within_range(star_position,radius))
+		stars_in_range.append_array(children[3].get_stars_within_range(star_position,radius))
+		return stars_in_range
 
 func get_leaf_at(pos: Vector2) -> Quad:
 	#TOP LEFT

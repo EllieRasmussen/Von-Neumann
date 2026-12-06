@@ -40,8 +40,8 @@ func _ready() -> void:
 		#stars[s].create_factory()
 	stars[0].create_factory()
 	cam_stars.center(stars[0].position)
-	
-	
+	var adj: Array[Star] = qt_root.get_stars_within_range(stars[0].position,Globals.star_adjacency_max)
+
 	for s in stars.size():
 		viewport_stars.add_child(stars[s])
 	
@@ -77,17 +77,15 @@ func _ready() -> void:
 		new_sprite.scale = Vector2.ONE * 100
 		planet_sprites.append(new_sprite)
 		viewport_planets.add_child(new_sprite)
-	
-	stars[0].select()
 
 func _process(_delta: float) -> void:
 	for planet in panels_planet.keys():
 		lines_planet_to_panel[planet].set_point_position(0,planet.position)
-		lines_planet_to_panel[planet].set_point_position(1,panels_planet[planet].position + Vector2(50,50))
+		lines_planet_to_panel[planet].set_point_position(1,panels_planet[planet].position + Vector2(500,500))
 	
 	if sel_factory != null:
 		line_factory_to_panel.set_point_position(0,sel_factory.position)
-		line_factory_to_panel.set_point_position(1,panel_factory_info.position + Vector2(50,50))
+		line_factory_to_panel.set_point_position(1,panel_factory_info.position + Vector2(500,500))
 		
 	if sel_star != null:
 		for p in sel_star.planets.size():
@@ -215,9 +213,9 @@ func create_star(pPos: Vector2) -> Star:
 	stars.append(s)
 	return s
 	
-func get_stars_adjacent_to(pStar: Star) -> Array[Star]:
-	#USES QUADTREE TO FIND ADJACENT STARS QUICKLY IDK HOW YET /\_(00-00)_/\
-	return []
+func get_stars_adjacent_to(p_star_pos: Vector2) -> Array[Star]:
+	#USES QUADTREE TO FIND ADJACENT STARS QUICKLY IDK HOW YET /\(00-00)/\
+	return qt_root.get_stars_within_range(p_star_pos,Globals.star_adjacency_max)
 	
 func _on_sub_viewport_container_stars_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Click"):

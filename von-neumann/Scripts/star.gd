@@ -155,9 +155,9 @@ func create_traveller_factory() -> void:
 		travellers_factory.set(new_traveller_factory,closest)
 
 func get_closest_star() -> Star:
-	var adj = game_manager.get_stars_adjacent_to(self)
+	var adj = game_manager.get_stars_adjacent_to(position)
 	var closest_index: int = 0
-	var min_dist: float = Globals.scanner_probe_travel_dist
+	var min_dist: float = 9223372036854775807
 	for a in adj.size():
 		if adj[a].factory == null:
 			var dist_between: float = (adj[a].position - position).length_squared()
@@ -210,7 +210,24 @@ func remove_extractor(pExtractor: Extractor) -> void:
 
 
 #region HOVER, SELECTION, ACTIVE
+
+var floating_panel_star: PackedScene = load("res://Scenes/floating_panel_star.tscn")
+var panel: FloatingPanelStar:
+	set(new_val):
+		if panel != null:
+			panel.free()
+		panel = new_val
+		viewport_stars.add_child(panel)
+		panel.cam = game_manager.cam_stars
+		panel.star = self
+		panel.closed.connect(deselect)
+		
+		
+
 func _on_hover(): 
+	if panel == null:
+		panel = floating_panel_star.instantiate()
+	
 	if selected:
 		return
 	
@@ -232,9 +249,17 @@ func _exit_hover():
 	hover = false
 	star_dehovered.emit()
 
+
 func select():
-	#if not scanned:
-		#return
+	if panel == null:
+		panel = floating_panel_star.instantiate()
+	
+	if not scanned:
+		if panel != null:
+			panel.set_scanned(false)
+		return
+	
+	
 	
 	selected = true
 	frame = 4
@@ -250,6 +275,9 @@ func select():
 		viewport_planets.add_child(cargo[c])
 
 func deselect():
+	if panel != null:
+		panel.queue_free()
+	
 	selected = false
 	frame = 2
 	star_deselected.emit()

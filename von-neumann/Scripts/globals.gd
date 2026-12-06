@@ -45,7 +45,7 @@ func _ready():
 	set_cost_science(Vector3(10,10,10))
 
 #STARS
-var star_adjacency_max = 2500
+var star_adjacency_max = 5000
 var max_planets_per_star = 7
 
 
@@ -58,7 +58,7 @@ var max_extractors_per_planet: int = 1
 
 
 #SCANNERS
-var scanner_probe_speed: float = 50
+var scanner_probe_speed: float = 1
 var scanner_probe_travel_dist: float = 100000 # LIGHTYEARS
 
 
