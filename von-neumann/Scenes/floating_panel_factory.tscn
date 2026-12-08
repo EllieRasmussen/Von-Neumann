@@ -297,6 +297,15 @@ popup/item_2/text = "Factory Probe"
 popup/item_2/icon = ExtResource("3_vk24o")
 popup/item_2/id = 2
 
+[node name="Grid Container Active Buildables" type="GridContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+columns = 4
+
+[node name="MarginContainer8" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
 [node name="Grid Container Inactive Buildables" type="GridContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
@@ -308,7 +317,6 @@ layout_mode = 2
 sprite = ExtResource("8_o3puc")
 buildable_name = "Drill"
 uses_gasses = false
-active = false
 
 [node name="Buildable_Scanner" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables" instance=ExtResource("10_o3puc")]
 custom_minimum_size = Vector2(64, 64)
@@ -317,7 +325,6 @@ buildable_type = 1
 sprite = ExtResource("9_vk24o")
 buildable_name = "Scanner"
 uses_liquids = false
-active = false
 
 [node name="Buildable_Factory" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables" instance=ExtResource("10_o3puc")]
 custom_minimum_size = Vector2(64, 64)
@@ -325,23 +332,12 @@ layout_mode = 2
 buildable_type = 2
 sprite = ExtResource("3_vk24o")
 buildable_name = "Factory"
-active = false
 
 [node name="Buidable_Science" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/Grid Container Inactive Buildables" instance=ExtResource("10_o3puc")]
 layout_mode = 2
 buildable_type = 3
 sprite = ExtResource("14_uu6n1")
 buildable_name = "Science"
-active = false
-
-[node name="MarginContainer8" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-
-[node name="Grid Container Active Buildables" type="GridContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-columns = 4
 
 [node name="MarginContainer5" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
 custom_minimum_size = Vector2(0, 16)

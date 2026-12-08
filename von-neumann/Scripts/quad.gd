@@ -90,13 +90,13 @@ func get_leaf_at(pos: Vector2) -> Quad:
 		else:
 			return children[3].get_leaf_at(pos)
 
-func is_in_quad(pStar: Star) -> bool:
-	return pStar.position.x >= position.x and pStar.position.x <= position.x + size and pStar.position.y >= position.y and pStar.position.y <= position.y + size
+func is_in_quad(pStarPos: Vector2) -> bool:
+	return pStarPos.x >= position.x and pStarPos.x <= position.x + size and pStarPos.y >= position.y and pStarPos.y <= position.y + size
 
 func add_star(pStar: Star, pRoot: Node2D) -> void:
 	if len(children) != 0:
 		for q in len(children):
-			if children[q].is_in_quad(pStar):
+			if children[q].is_in_quad(pStar.position):
 					children[q].add_star(pStar,root)
 					
 	elif len(stars) < 10 or lvl == 20:
@@ -125,7 +125,7 @@ func add_star(pStar: Star, pRoot: Node2D) -> void:
 		
 		for s in len(stars):
 			for q in len(children):
-				if children[q].is_in_quad(stars[s]):
+				if children[q].is_in_quad(stars[s].position):
 					children[q].add_star(stars[s],root)
 		
 					

@@ -65,6 +65,7 @@ func _process(delta: float) -> void:
 	for t_scanner: Sprite2D in travellers_scanner.keys():
 		if move_traveller(t_scanner,travellers_scanner[t_scanner]):
 			print("scanned star")
+			travellers_scanner[t_scanner].scanned = true
 			t_scanner.queue_free()
 			travellers_scanner.erase(t_scanner)
 			
@@ -85,8 +86,8 @@ func create_planets(max_planets: int, planet_spawn_chance: float) -> void:
 		if randf() < planet_spawn_chance:
 			#PLANET
 			var new_planet = Planet.new()
-			new_planet.planet_selected.connect(set_planet_selected.bind(new_planet,true))
-			new_planet.planet_deselected.connect(set_planet_selected.bind(new_planet,false))
+			new_planet.planet_selected.connect(set_planet_selected.bind(new_planet, true))
+			new_planet.planet_deselected.connect(set_planet_selected.bind(new_planet, false))
 			new_planet.created_cargo.connect(add_cargo)
 			
 			var r0 = (p+2) * 6000
@@ -94,7 +95,6 @@ func create_planets(max_planets: int, planet_spawn_chance: float) -> void:
 			var orbit_angle = randf() * 6.2832
 			var focus_distance = sqrt(abs((r0*r0)-(r1*r1)))
 			new_planet.set_orbit(r0,r1,focus_distance,orbit_angle)
-			
 			planets.append(new_planet)
 		
 		
@@ -212,24 +212,26 @@ func remove_extractor(pExtractor: Extractor) -> void:
 #region HOVER, SELECTION, ACTIVE
 
 var floating_panel_star: PackedScene = load("res://Scenes/floating_panel_star.tscn")
-var panel: FloatingPanelStar:
-	set(new_val):
-		if panel != null:
-			panel.free()
-		panel = new_val
-		viewport_stars.add_child(panel)
-		panel.cam = game_manager.cam_stars
-		panel.star = self
-		panel.closed.connect(deselect)
+#var panel: FloatingPanelStar:
+	#set(new_val):
+		#if panel != null:
+			#panel.free()
+		#panel = new_val
+		#viewport_stars.add_child(panel)
+		#panel.cam = game_manager.cam_stars
+		#panel.star = self
+		#panel.closed.connect(deselect)
 		
 		
 
 func _on_hover(): 
-	if panel == null:
-		panel = floating_panel_star.instantiate()
+	#if panel == null:
+		#panel = floating_panel_star.instantiate()
 	
 	if selected:
 		return
+	
+	scale = Vector2.ONE * 10
 	
 	if scanned:
 		frame = 3
@@ -242,6 +244,10 @@ func _exit_hover():
 	if selected: 
 		return
 	
+	scale = Vector2.ONE * 5
+	
+	#panel.free()
+	
 	if scanned: 
 		frame = 2
 	else:
@@ -251,17 +257,16 @@ func _exit_hover():
 
 
 func select():
-	if panel == null:
-		panel = floating_panel_star.instantiate()
-	
+	#if panel == null:
+		#panel = floating_panel_star.instantiate()
+	#
 	if not scanned:
-		if panel != null:
-			panel.set_scanned(false)
 		return
 	
 	
 	
 	selected = true
+	scale = Vector2.ONE * 15
 	frame = 4
 	star_selected.emit()
 	
@@ -275,10 +280,11 @@ func select():
 		viewport_planets.add_child(cargo[c])
 
 func deselect():
-	if panel != null:
-		panel.queue_free()
+	#if panel != null:
+		#panel.free()
 	
 	selected = false
+	scale = Vector2.ONE * 5
 	frame = 2
 	star_deselected.emit()
 	
@@ -300,8 +306,8 @@ func set_active(pActive: bool) -> void:
 	
 
 signal set_sel_planet
-func set_planet_selected(pPlanet: Planet, pSelected: bool = false) -> void:
-	set_sel_planet.emit(pPlanet,pSelected)
+func set_planet_selected(pPlanet: Planet, pSelected: bool) -> void:
+	set_sel_planet.emit(pPlanet, pSelected)
 
 func scan() -> void:
 	scanned = true

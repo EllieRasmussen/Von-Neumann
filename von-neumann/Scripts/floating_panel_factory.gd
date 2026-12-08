@@ -32,6 +32,15 @@ var factory: Factory:
 		factory.pool_liquids_changed.connect(update_pool_liquids)
 		factory.pool_gasses_changed.connect(update_pool_gasses)
 		
+		for b in Globals.build_costs.size():
+			if factory.active_buildables.has(b):
+				buildables[b].auto_set_active(factory.active_buildables[b])
+				buildables[b].reparent(grid_active_buildables)
+				factory.funded_solids.connect(buildables[b].update_prg_solids)
+				factory.funded_liquids.connect(buildables[b].update_prg_liquids)
+				factory.funded_gasses.connect(buildables[b].update_prg_gasses)
+			else:
+				buildables[b].auto_set_inactive()
 		update_factory_panel()
 
 func _ready() -> void:

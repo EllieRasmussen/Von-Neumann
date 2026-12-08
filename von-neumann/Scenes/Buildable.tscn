@@ -30,6 +30,7 @@ prg_solids = NodePath("HBoxContainer/VBoxContainer/prg_cost_solids")
 prg_liquids = NodePath("HBoxContainer/VBoxContainer/prg_cost_liquids")
 prg_gasses = NodePath("HBoxContainer/VBoxContainer/prg_cost_gasses")
 dim = NodePath("Panel/TextureRect/dim")
+active = true
 
 [node name="Panel" type="Panel" parent="."]
 custom_minimum_size = Vector2(128, 128)

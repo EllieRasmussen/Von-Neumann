@@ -39,4 +39,4 @@ func set_orbit(pRadius0:float,pRadius1:float,pFocusDist:float,pOrbitalAngle:floa
 		cos(orbital_angle) * pFocusDist,
 		sin(orbital_angle) * pFocusDist
 	)
-	orbital_velocity = randf_range((1.0/pRadius0)*10,(1.0/pRadius0)*100) * 100
+	orbital_velocity = pRadius0 * pRadius1 * 1

@@ -41,7 +41,7 @@ func _ready() -> void:
 	stars[0].create_factory()
 	cam_stars.center(stars[0].position)
 	var adj: Array[Star] = qt_root.get_stars_within_range(stars[0].position,Globals.star_adjacency_max)
-
+	
 	for s in stars.size():
 		viewport_stars.add_child(stars[s])
 	
@@ -77,6 +77,8 @@ func _ready() -> void:
 		new_sprite.scale = Vector2.ONE * 100
 		planet_sprites.append(new_sprite)
 		viewport_planets.add_child(new_sprite)
+		
+	stars[0].select()
 
 func _process(_delta: float) -> void:
 	for planet in panels_planet.keys():
@@ -202,7 +204,6 @@ func create_star(pPos: Vector2) -> Star:
 	s.position = pPos
 	
 	s.star_selected.connect(set_selected_star.bind(s))
-	
 	s.set_sel_planet.connect(set_planet_selected)
 	
 	
@@ -341,6 +342,7 @@ func set_selected_factory(pFactory: Factory) -> void:
 	
 	
 	panel_factory_info = floating_panel_factory.instantiate()
+	panel_factory_info.factory = sel_factory
 	panel_factory_info.cam = cam_planets
 	panel_factory_info.closed.connect(sel_factory.deselect)
 	panel_factory_info.closed.connect(clear_selected_factory)
@@ -356,7 +358,7 @@ func set_selected_factory(pFactory: Factory) -> void:
 	line_factory_to_panel.add_point(panel_factory_info.position)
 	
 	viewport_planets.add_child(line_factory_to_panel)
-	panel_factory_info.factory = sel_factory
+	
 	
 	
 
