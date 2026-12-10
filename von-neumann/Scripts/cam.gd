@@ -14,8 +14,8 @@ func _process(_delta: float) -> void:
 	if dragging:
 		mouse_pos_last_frame = subviewport.get_mouse_position()
 
-var min_zoom: float = 0.01
-var max_zoom: float = 1.5
+@export var min_zoom: float = 0.01
+@export var max_zoom: float = 1.5
 var zoom_interval: float = 0.005
 signal zoom_changed
 func _input(event: InputEvent) -> void:

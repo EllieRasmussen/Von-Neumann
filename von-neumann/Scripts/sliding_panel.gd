@@ -21,6 +21,9 @@ func _ready() -> void:
 	elif dir == 1:
 		pos_open = Vector2(get_viewport_rect().size.x-panel_containers[0].size.x,position.y)
 		pos_closed = Vector2(get_viewport_rect().size.x,position.y)
+	elif dir == 2:
+		pos_open = Vector2(0,position.y)
+		pos_closed = Vector2(0,0)
 
 func _open() -> void:
 	var timer: float = 0
@@ -75,6 +78,7 @@ func set_panel_selected(panel_index: int = 0, selected: bool = false) -> void:
 
 func _on_btn_0_toggled(_toggled_on: bool) -> void:
 	set_active_panel(0)
+	print("button")
 
 
 func _on_btn_1_toggled(_toggled_on: bool) -> void:

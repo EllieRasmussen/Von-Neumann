@@ -10,7 +10,7 @@ var viewport_stars: SubViewport
 
 var planets: Array[Planet]
 var factory: Factory
-var extractors: Array[Extractor]
+var drills: Array[Extractor]
 var cargo: Array[Cargo]
 
 var travellers_scanner: Dictionary[Sprite2D,Star]
@@ -72,6 +72,7 @@ func _process(delta: float) -> void:
 	for t_factory: Sprite2D in travellers_factory.keys():
 		if move_traveller(t_factory, travellers_factory[t_factory]):
 			print("enfactorified star")
+			travellers_factory[t_factory].create_factory()
 			t_factory.queue_free()
 			travellers_factory.erase(t_factory)
 
@@ -196,13 +197,13 @@ func create_extractor() -> void:
 	new_extractor.arrived.connect(remove_extractor.bind(new_extractor))
 	new_extractor.set_target(target)
 	
-	extractors.append(new_extractor)
+	drills.append(new_extractor)
 	if selected:
 		viewport_planets.add_child(new_extractor)
 	
 
 func remove_extractor(pExtractor: Extractor) -> void:
-	extractors.erase(pExtractor)
+	drills.erase(pExtractor)
 	pExtractor.queue_free()
 
 
@@ -274,8 +275,8 @@ func select():
 		viewport_planets.add_child(factory)
 	for p in planets.size():
 		viewport_planets.add_child(planets[p])		
-	for e in extractors.size():
-		viewport_planets.add_child(extractors[e])
+	for e in drills.size():
+		viewport_planets.add_child(drills[e])
 	for c in cargo.size():
 		viewport_planets.add_child(cargo[c])
 
@@ -292,8 +293,8 @@ func deselect():
 		viewport_planets.remove_child(factory)
 	for p in planets.size():
 		viewport_planets.remove_child(planets[p])
-	for e in extractors.size():
-		viewport_planets.remove_child(extractors[e])
+	for e in drills.size():
+		viewport_planets.remove_child(drills[e])
 	for c in cargo.size():
 		viewport_planets.remove_child(cargo[c])
 

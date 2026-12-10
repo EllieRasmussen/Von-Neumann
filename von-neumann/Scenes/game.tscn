@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dmbx04csi10wu"]
+[gd_scene load_steps=21 format=3 uid="uid://dmbx04csi10wu"]
 
 [ext_resource type="Script" uid="uid://c2ebw6do1x1qt" path="res://Scripts/game_manager.gd" id="1_v158k"]
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://Themes/Classic95/Classic95.tres" id="2_1l0tm"]
@@ -16,6 +16,10 @@
 [ext_resource type="Curve" uid="uid://daa7i8t863m38" path="res://Resources/upgrade_curves/curve_max_drills_per_planet.tres" id="32_oeip8"]
 [ext_resource type="Texture2D" uid="uid://cn7up1lb184he" path="res://Images/probe0.png" id="33_oeip8"]
 [ext_resource type="PackedScene" uid="uid://on5x85r8o052" path="res://Scenes/upgrade.tscn" id="35_d3cha"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_nnt18"]
+color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+thickness = 16
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_wowpa"]
 color = Color(0.46666667, 0.46666667, 0.46666667, 1)
@@ -40,48 +44,118 @@ radius = 30.0
 
 [node name="Game" type="Node2D" node_paths=PackedStringArray("cam_stars", "cam_planets", "lbl_no_star_selected", "viewport_stars", "viewport_planets", "split_container", "star_viewer_sprite_star", "btn_show_hostility")]
 script = ExtResource("1_v158k")
-cam_stars = NodePath("CanvasLayer/split container/SubViewportContainer Stars/SubViewport Stars/cam_stars")
-cam_planets = NodePath("CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/cam_planets")
-lbl_no_star_selected = NodePath("CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/cam_planets/lbl_no_star_selected")
-viewport_stars = NodePath("CanvasLayer/split container/SubViewportContainer Stars/SubViewport Stars")
-viewport_planets = NodePath("CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets")
-split_container = NodePath("CanvasLayer/split container")
-star_viewer_sprite_star = NodePath("CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun")
-btn_show_hostility = NodePath("CanvasLayer/split container/SubViewportContainer Stars/btn_show_hostility")
+cam_stars = NodePath("CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/SubViewport Stars/cam_stars")
+cam_planets = NodePath("CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/cam_planets")
+lbl_no_star_selected = NodePath("CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/cam_planets/lbl_no_star_selected")
+viewport_stars = NodePath("CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/SubViewport Stars")
+viewport_planets = NodePath("CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets")
+split_container = NodePath("CanvasLayer/VSplitContainer/split container")
+star_viewer_sprite_star = NodePath("CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun")
+btn_show_hostility = NodePath("CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/btn_show_hostility")
 
 [node name="Upgrade Manager" type="Node2D" parent="."]
 script = ExtResource("2_xe308")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="split container" type="HSplitContainer" parent="CanvasLayer"]
+[node name="VSplitContainer" type="VSplitContainer" parent="CanvasLayer"]
 offset_right = 1920.0
 offset_bottom = 1080.0
+theme = ExtResource("2_1l0tm")
+theme_override_styles/split_bar_background = SubResource("StyleBoxLine_nnt18")
+split_offset = 320
+
+[node name="SubViewportContainer Blueprints" type="SubViewportContainer" parent="CanvasLayer/VSplitContainer"]
+layout_mode = 2
+stretch = true
+mouse_target = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints"]
+layout_mode = 2
+
+[node name="btn_blueprint_drill" type="Button" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("29_cwurv")
+
+[node name="btn_blueprint_scanner" type="Button" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("33_oeip8")
+
+[node name="btn_blueprint_factory" type="Button" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("5_wowpa")
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1920, 320)
+render_target_update_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport"]
+offset_left = 290.0
+offset_top = 115.0
+offset_right = 626.0
+offset_bottom = 179.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="cam_upgrades" type="Camera2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport" node_paths=PackedStringArray("subviewport")]
+script = ExtResource("5_1l0tm")
+subviewport = NodePath("..")
+min_zoom = 0.9
+max_zoom = 1.1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/cam_upgrades"]
+z_index = -100
+custom_minimum_size = Vector2(100000, 100000)
+offset_left = -50000.0
+offset_top = -50000.0
+offset_right = 50000.0
+offset_bottom = 50000.0
+color = Color(0.0061529027, 0.15731087, 0.28054577, 1)
+
+[node name="split container" type="HSplitContainer" parent="CanvasLayer/VSplitContainer"]
+layout_mode = 2
 focus_mode = 2
 theme = ExtResource("2_1l0tm")
 theme_override_styles/split_bar_background = SubResource("StyleBoxLine_wowpa")
 split_offset = 1500
 script = SubResource("GDScript_3dryh")
 
-[node name="SubViewportContainer Planets" type="SubViewportContainer" parent="CanvasLayer/split container"]
+[node name="SubViewportContainer Planets" type="SubViewportContainer" parent="CanvasLayer/VSplitContainer/split container"]
 layout_mode = 2
 focus_mode = 2
 theme = ExtResource("2_1l0tm")
 stretch = true
 mouse_target = true
 
-[node name="SubViewport Planets" type="SubViewport" parent="CanvasLayer/split container/SubViewportContainer Planets"]
+[node name="SubViewport Planets" type="SubViewport" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets"]
 handle_input_locally = false
 physics_object_picking = true
-size = Vector2i(1500, 1080)
+size = Vector2i(1500, 748)
 render_target_update_mode = 4
 
-[node name="cam_planets" type="Camera2D" parent="CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets" node_paths=PackedStringArray("subviewport")]
+[node name="cam_planets" type="Camera2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets" node_paths=PackedStringArray("subviewport")]
 zoom = Vector2(0.1, 0.1)
 script = ExtResource("5_1l0tm")
 subviewport = NodePath("..")
 
-[node name="lbl_no_star_selected" type="Label" parent="CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/cam_planets"]
+[node name="lbl_no_star_selected" type="Label" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/cam_planets"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -100,41 +174,41 @@ text = "[ NO STAR SELECTED ]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="spr_sun" type="Sprite2D" parent="CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets"]
+[node name="spr_sun" type="Sprite2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets"]
 visible = false
 texture_filter = 1
 scale = Vector2(50, 50)
 texture = ExtResource("4_i6g32")
 
-[node name="Area2D" type="Area2D" parent="CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun"]
+[node name="Area2D" type="Area2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun/Area2D"]
 shape = SubResource("CircleShape2D_i6g32")
 
-[node name="SubViewportContainer Stars" type="SubViewportContainer" parent="CanvasLayer/split container"]
+[node name="SubViewportContainer Stars" type="SubViewportContainer" parent="CanvasLayer/VSplitContainer/split container"]
 layout_mode = 2
 stretch = true
 mouse_target = true
 
-[node name="btn_show_hostility" type="Button" parent="CanvasLayer/split container/SubViewportContainer Stars"]
+[node name="btn_show_hostility" type="Button" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Show Star Hostility"
 
-[node name="SubViewport Stars" type="SubViewport" parent="CanvasLayer/split container/SubViewportContainer Stars"]
+[node name="SubViewport Stars" type="SubViewport" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars"]
 handle_input_locally = false
 physics_object_picking = true
-size = Vector2i(408, 1080)
+size = Vector2i(408, 748)
 render_target_update_mode = 4
 
-[node name="cam_stars" type="Camera2D" parent="CanvasLayer/split container/SubViewportContainer Stars/SubViewport Stars" node_paths=PackedStringArray("subviewport")]
+[node name="cam_stars" type="Camera2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/SubViewport Stars" node_paths=PackedStringArray("subviewport")]
 offset = Vector2(960, 540)
 ignore_rotation = false
 zoom = Vector2(0.025, 0.025)
 script = ExtResource("5_1l0tm")
 subviewport = NodePath("..")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/split container/SubViewportContainer Stars/SubViewport Stars/cam_stars"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/SubViewport Stars/cam_stars"]
 visible = false
 offset_left = -20000.0
 offset_top = -12000.0
@@ -144,6 +218,7 @@ mouse_filter = 1
 color = Color(0.048851527, 0.10060438, 0.12406183, 1)
 
 [node name="SlidingPanel_upgrades" type="Node2D" parent="CanvasLayer" node_paths=PackedStringArray("panel_containers")]
+visible = false
 position = Vector2(-513, 0)
 script = ExtResource("11_iivbl")
 panel_containers = [NodePath("panel_container")]
@@ -264,7 +339,6 @@ max_upgrades = 50
 curve = ExtResource("32_oeip8")
 property_name = "Max drills per planet"
 unit = "drills"
-is_int = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/SlidingPanel_upgrades/panel_container/HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 30)
@@ -364,11 +438,61 @@ unit = "lyrs / century"
 custom_minimum_size = Vector2(15, 0)
 layout_mode = 2
 
-[connection signal="drag_ended" from="CanvasLayer/split container" to="." method="_on_split_container_drag_ended"]
-[connection signal="drag_started" from="CanvasLayer/split container" to="." method="_on_split_container_drag_started"]
-[connection signal="gui_input" from="CanvasLayer/split container/SubViewportContainer Planets" to="." method="_on_sub_viewport_container_planets_gui_input"]
-[connection signal="input_event" from="CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun/Area2D" to="." method="_on_area_2d_input_event"]
-[connection signal="mouse_entered" from="CanvasLayer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun/Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="gui_input" from="CanvasLayer/split container/SubViewportContainer Stars" to="." method="_on_sub_viewport_container_stars_gui_input"]
-[connection signal="button_down" from="CanvasLayer/split container/SubViewportContainer Stars/btn_show_hostility" to="." method="_on_btn_show_hostility_button_down"]
+[node name="SlidingPanel_Upgrades" type="Node2D" parent="CanvasLayer" node_paths=PackedStringArray("panel_containers")]
+visible = false
+position = Vector2(0, 1080)
+script = ExtResource("11_iivbl")
+panel_containers = [NodePath("panel_container")]
+dir = 2
+
+[node name="button" type="TextureButton" parent="CanvasLayer/SlidingPanel_Upgrades"]
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 14.0
+offset_top = -72.0
+offset_right = 72.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5707964
+pivot_offset = Vector2(29, 43)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+texture_normal = ExtResource("26_xe308")
+texture_pressed = ExtResource("27_d3cha")
+texture_hover = ExtResource("28_i26dy")
+texture_disabled = ExtResource("29_lmoi6")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/SlidingPanel_Upgrades/button"]
+z_index = -1
+layout_mode = 0
+offset_left = -8.010864e-05
+offset_top = -1834.0
+offset_right = 57.99992
+offset_bottom = 86.0
+color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+
+[node name="panel_container" type="PanelContainer" parent="CanvasLayer/SlidingPanel_Upgrades"]
+texture_filter = 1
+offset_top = -1080.0
+offset_right = 1920.0
+theme = ExtResource("2_1l0tm")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/SlidingPanel_Upgrades/panel_container"]
+layout_mode = 2
+
+[connection signal="drag_ended" from="CanvasLayer/VSplitContainer/split container" to="." method="_on_split_container_drag_ended"]
+[connection signal="drag_started" from="CanvasLayer/VSplitContainer/split container" to="." method="_on_split_container_drag_started"]
+[connection signal="gui_input" from="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets" to="." method="_on_sub_viewport_container_planets_gui_input"]
+[connection signal="input_event" from="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun/Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets/spr_sun/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="gui_input" from="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars" to="." method="_on_sub_viewport_container_stars_gui_input"]
+[connection signal="button_down" from="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/btn_show_hostility" to="." method="_on_btn_show_hostility_button_down"]
 [connection signal="toggled" from="CanvasLayer/SlidingPanel_upgrades/btn_0" to="CanvasLayer/SlidingPanel_upgrades" method="_on_btn_0_toggled"]
+[connection signal="button_down" from="CanvasLayer/SlidingPanel_Upgrades/button" to="CanvasLayer/SlidingPanel_Upgrades" method="_on_button_open_button_down"]
+[connection signal="toggled" from="CanvasLayer/SlidingPanel_Upgrades/button" to="CanvasLayer/SlidingPanel_Upgrades" method="_on_button_toggled"]

@@ -6,11 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://oras2lgmtmk0" path="res://Images/arrow button/arrow_left_hovered.png" id="4_2r38j"]
 [ext_resource type="Texture2D" uid="uid://cnl5hfpbl78uq" path="res://Images/arrow button/arrow_left_disabled.png" id="5_2ej7c"]
 
-[node name="SlidingPanel" type="Node2D" node_paths=PackedStringArray("panel_container", "button_open")]
-position = Vector2(-450, 0)
+[node name="SlidingPanel" type="Node2D"]
 script = ExtResource("1_cquve")
-panel_container = NodePath("panel_container")
-button_open = NodePath("button")
+dir = 2
 
 [node name="button" type="TextureButton" parent="."]
 anchors_preset = 8
