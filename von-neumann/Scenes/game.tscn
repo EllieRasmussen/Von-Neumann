@@ -1,11 +1,14 @@
-[gd_scene load_steps=21 format=3 uid="uid://dmbx04csi10wu"]
+[gd_scene load_steps=24 format=3 uid="uid://dmbx04csi10wu"]
 
 [ext_resource type="Script" uid="uid://c2ebw6do1x1qt" path="res://Scripts/game_manager.gd" id="1_v158k"]
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://Themes/Classic95/Classic95.tres" id="2_1l0tm"]
 [ext_resource type="Script" uid="uid://br3atrth7l22v" path="res://Scripts/upgrade_manager.gd" id="2_xe308"]
 [ext_resource type="Texture2D" uid="uid://m12mssxymvsu" path="res://Images/star.png" id="4_i6g32"]
 [ext_resource type="Script" uid="uid://0w1hkqs62iii" path="res://Scripts/cam.gd" id="5_1l0tm"]
+[ext_resource type="Texture2D" uid="uid://q6hqfoeexq88" path="res://Images/blueprints/drill.png" id="5_ewbju"]
 [ext_resource type="Texture2D" uid="uid://dca76na8a2lfl" path="res://Images/factory/Factory-1.png" id="5_wowpa"]
+[ext_resource type="Texture2D" uid="uid://b31hmpvkxjnkt" path="res://Images/blueprints/scanner.png" id="7_85qyi"]
+[ext_resource type="Texture2D" uid="uid://bxda3v76h8oo1" path="res://Images/blueprints/factory.png" id="8_iivbl"]
 [ext_resource type="Script" uid="uid://dv2rfwese8wmc" path="res://Scripts/sliding_panel.gd" id="11_iivbl"]
 [ext_resource type="Texture2D" uid="uid://djxdwoqe1ox7a" path="res://Images/arrow button/arrow_left_normal.png" id="26_xe308"]
 [ext_resource type="Texture2D" uid="uid://bfkym2rveewp7" path="res://Images/arrow button/arrow_left_pressed.png" id="27_d3cha"]
@@ -63,62 +66,26 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 theme = ExtResource("2_1l0tm")
 theme_override_styles/split_bar_background = SubResource("StyleBoxLine_nnt18")
-split_offset = 320
+split_offset = 100
 
 [node name="SubViewportContainer Blueprints" type="SubViewportContainer" parent="CanvasLayer/VSplitContainer"]
 layout_mode = 2
 stretch = true
 mouse_target = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints"]
-layout_mode = 2
-
-[node name="btn_blueprint_drill" type="Button" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/HBoxContainer"]
-layout_mode = 2
-icon = ExtResource("29_cwurv")
-
-[node name="btn_blueprint_scanner" type="Button" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/HBoxContainer"]
-layout_mode = 2
-icon = ExtResource("33_oeip8")
-
-[node name="btn_blueprint_factory" type="Button" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/HBoxContainer"]
-layout_mode = 2
-icon = ExtResource("5_wowpa")
-
 [node name="SubViewport" type="SubViewport" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints"]
 handle_input_locally = false
 canvas_item_default_texture_filter = 0
-size = Vector2i(1920, 320)
+size = Vector2i(1920, 100)
 render_target_update_mode = 4
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport"]
-offset_left = 290.0
-offset_top = 115.0
-offset_right = 626.0
-offset_bottom = 179.0
-theme = ExtResource("2_1l0tm")
-columns = 5
-
-[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
-layout_mode = 2
-
-[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
-layout_mode = 2
-
-[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
-layout_mode = 2
-
-[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
-layout_mode = 2
-
-[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/GridContainer" instance=ExtResource("35_d3cha")]
-layout_mode = 2
-
 [node name="cam_upgrades" type="Camera2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport" node_paths=PackedStringArray("subviewport")]
+zoom = Vector2(0.75, 0.75)
 script = ExtResource("5_1l0tm")
 subviewport = NodePath("..")
-min_zoom = 0.9
-max_zoom = 1.1
+min_zoom = 0.25
+max_zoom = 1.0
+zoom_interval = 0.1
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/cam_upgrades"]
 z_index = -100
@@ -127,7 +94,253 @@ offset_left = -50000.0
 offset_top = -50000.0
 offset_right = 50000.0
 offset_bottom = 50000.0
+mouse_filter = 2
 color = Color(0.0061529027, 0.15731087, 0.28054577, 1)
+
+[node name="blueprint_drill" type="Sprite2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport"]
+position = Vector2(-483, 593)
+texture = ExtResource("5_ewbju")
+
+[node name="Label" type="Label" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill"]
+offset_left = 30.0
+offset_top = -373.0
+offset_right = 442.0
+offset_bottom = -172.0
+theme = ExtResource("2_1l0tm")
+theme_override_colors/font_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_font_sizes/font_size = 200
+text = "DRILL"
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill"]
+position = Vector2(-206, -34)
+points = PackedVector2Array(0, 0, -525, 0, -525, -230)
+default_color = Color(0.032586638, 0.1724694, 0.7658064, 1)
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill"]
+offset_left = -759.0
+offset_top = -357.0
+offset_right = -423.0
+offset_bottom = -293.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer" instance=ExtResource("35_d3cha")]
+z_index = 1
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Line2D2" type="Line2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill"]
+position = Vector2(143, 51)
+points = PackedVector2Array(0, 0, 0, 195, 200, 195)
+default_color = Color(0.032586638, 0.1724694, 0.7658064, 1)
+
+[node name="GridContainer2" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill"]
+offset_left = 358.0
+offset_top = 211.0
+offset_right = 694.0
+offset_bottom = 275.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer2" instance=ExtResource("35_d3cha")]
+z_index = 1
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="blueprint_scanner" type="Sprite2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport"]
+position = Vector2(1632, -351)
+texture = ExtResource("7_85qyi")
+
+[node name="Label2" type="Label" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner"]
+offset_left = -741.0
+offset_top = -299.0
+offset_right = -129.0
+offset_bottom = -98.0
+theme = ExtResource("2_1l0tm")
+theme_override_colors/font_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_font_sizes/font_size = 200
+text = "SCANNER"
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner"]
+position = Vector2(118, -130)
+points = PackedVector2Array(0, 0, 0, -200, 70, -200)
+default_color = Color(0.032586638, 0.1724694, 0.7658064, 1)
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner"]
+offset_left = 199.0
+offset_top = -356.0
+offset_right = 535.0
+offset_bottom = -292.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer" instance=ExtResource("35_d3cha")]
+z_index = 1
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Line2D2" type="Line2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner"]
+position = Vector2(15, 155)
+points = PackedVector2Array(0, 0, 50, 0, 50, 195, 175, 195)
+default_color = Color(0.032586638, 0.1724694, 0.7658064, 1)
+
+[node name="GridContainer2" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner"]
+offset_left = 199.0
+offset_top = 323.0
+offset_right = 535.0
+offset_bottom = 387.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer2" instance=ExtResource("35_d3cha")]
+z_index = 1
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_scanner/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="blueprint_factory" type="Sprite2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport"]
+position = Vector2(-1065, -2335)
+texture = ExtResource("8_iivbl")
+
+[node name="Label2" type="Label" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory"]
+offset_left = -653.0
+offset_top = -457.0
+offset_right = -41.0
+offset_bottom = -256.0
+theme = ExtResource("2_1l0tm")
+theme_override_colors/font_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_font_sizes/font_size = 200
+text = "FACTORY"
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory"]
+position = Vector2(21, -54)
+points = PackedVector2Array(0, 0, 0, -375, 70, -375)
+default_color = Color(0.032586638, 0.1724694, 0.7658064, 1)
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory"]
+offset_left = 101.0
+offset_top = -467.0
+offset_right = 437.0
+offset_bottom = -403.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer" instance=ExtResource("35_d3cha")]
+z_index = 1
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Line2D2" type="Line2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory"]
+position = Vector2(267, -8)
+points = PackedVector2Array(0, 0, 50, 0, 50, 195, 175, 195)
+default_color = Color(0.032586638, 0.1724694, 0.7658064, 1)
+
+[node name="GridContainer2" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory"]
+offset_left = 451.0
+offset_top = 160.0
+offset_right = 787.0
+offset_bottom = 224.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer2" instance=ExtResource("35_d3cha")]
+z_index = 1
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer2" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Line2D3" type="Line2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory"]
+position = Vector2(7, 269)
+points = PackedVector2Array(0, 0, 0, 375, 70, 375)
+default_color = Color(0.032586638, 0.1724694, 0.7658064, 1)
+
+[node name="GridContainer3" type="GridContainer" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory"]
+offset_left = 108.0
+offset_top = 610.0
+offset_right = 444.0
+offset_bottom = 674.0
+theme = ExtResource("2_1l0tm")
+columns = 5
+
+[node name="Upgrade" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer3" instance=ExtResource("35_d3cha")]
+z_index = 1
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer3" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer3" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade4" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer3" instance=ExtResource("35_d3cha")]
+layout_mode = 2
+
+[node name="Upgrade5" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_factory/GridContainer3" instance=ExtResource("35_d3cha")]
+layout_mode = 2
 
 [node name="split container" type="HSplitContainer" parent="CanvasLayer/VSplitContainer"]
 layout_mode = 2
@@ -147,7 +360,7 @@ mouse_target = true
 [node name="SubViewport Planets" type="SubViewport" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets"]
 handle_input_locally = false
 physics_object_picking = true
-size = Vector2i(1500, 748)
+size = Vector2i(1500, 968)
 render_target_update_mode = 4
 
 [node name="cam_planets" type="Camera2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets" node_paths=PackedStringArray("subviewport")]
@@ -198,7 +411,7 @@ text = "Show Star Hostility"
 [node name="SubViewport Stars" type="SubViewport" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars"]
 handle_input_locally = false
 physics_object_picking = true
-size = Vector2i(408, 748)
+size = Vector2i(408, 968)
 render_target_update_mode = 4
 
 [node name="cam_stars" type="Camera2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/SubViewport Stars" node_paths=PackedStringArray("subviewport")]

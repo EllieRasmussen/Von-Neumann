@@ -28,7 +28,6 @@ var next_sample: float = 1:
 		unit = new_val
 
 func _on_mouse_entered() -> void:
-	print("boer")
 	hover_panel.visible = true
 
 

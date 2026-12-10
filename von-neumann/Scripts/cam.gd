@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 
 @export var min_zoom: float = 0.01
 @export var max_zoom: float = 1.5
-var zoom_interval: float = 0.005
+@export var zoom_interval: float = 0.005
 signal zoom_changed
 func _input(event: InputEvent) -> void:
 	
