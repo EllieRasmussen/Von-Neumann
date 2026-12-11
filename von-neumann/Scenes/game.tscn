@@ -66,7 +66,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 theme = ExtResource("2_1l0tm")
 theme_override_styles/split_bar_background = SubResource("StyleBoxLine_nnt18")
-split_offset = 100
+split_offset = 265
 
 [node name="SubViewportContainer Blueprints" type="SubViewportContainer" parent="CanvasLayer/VSplitContainer"]
 layout_mode = 2
@@ -76,7 +76,7 @@ mouse_target = true
 [node name="SubViewport" type="SubViewport" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints"]
 handle_input_locally = false
 canvas_item_default_texture_filter = 0
-size = Vector2i(1920, 100)
+size = Vector2i(1920, 265)
 render_target_update_mode = 4
 
 [node name="cam_upgrades" type="Camera2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport" node_paths=PackedStringArray("subviewport")]
@@ -98,7 +98,7 @@ mouse_filter = 2
 color = Color(0.0061529027, 0.15731087, 0.28054577, 1)
 
 [node name="blueprint_drill" type="Sprite2D" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport"]
-position = Vector2(-483, 593)
+position = Vector2(-797, 63)
 texture = ExtResource("5_ewbju")
 
 [node name="Label" type="Label" parent="CanvasLayer/VSplitContainer/SubViewportContainer Blueprints/SubViewport/blueprint_drill"]
@@ -360,7 +360,7 @@ mouse_target = true
 [node name="SubViewport Planets" type="SubViewport" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets"]
 handle_input_locally = false
 physics_object_picking = true
-size = Vector2i(1500, 968)
+size = Vector2i(1500, 803)
 render_target_update_mode = 4
 
 [node name="cam_planets" type="Camera2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Planets/SubViewport Planets" node_paths=PackedStringArray("subviewport")]
@@ -411,7 +411,7 @@ text = "Show Star Hostility"
 [node name="SubViewport Stars" type="SubViewport" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars"]
 handle_input_locally = false
 physics_object_picking = true
-size = Vector2i(408, 968)
+size = Vector2i(408, 803)
 render_target_update_mode = 4
 
 [node name="cam_stars" type="Camera2D" parent="CanvasLayer/VSplitContainer/split container/SubViewportContainer Stars/SubViewport Stars" node_paths=PackedStringArray("subviewport")]

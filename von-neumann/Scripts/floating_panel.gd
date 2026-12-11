@@ -12,7 +12,7 @@ var dragging: bool = false
 
 var target: Node2D
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if dragging:
 		position = get_global_mouse_position() - delta_to_mouse
 		

@@ -40,7 +40,6 @@ func _ready() -> void:
 		#stars[s].create_factory()
 	stars[0].create_factory()
 	cam_stars.center(stars[0].position)
-	var adj: Array[Star] = qt_root.get_stars_within_range(stars[0].position,Globals.star_adjacency_max)
 	
 	for s in stars.size():
 		viewport_stars.add_child(stars[s])
