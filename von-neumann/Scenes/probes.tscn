@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dnaog057evwu1"]
+[gd_scene format=3 uid="uid://dnaog057evwu1"]
 
 [ext_resource type="Script" uid="uid://dg524ow8dus8g" path="res://Scripts/game2.gd" id="1_qad3q"]
 [ext_resource type="LabelSettings" uid="uid://y43l2tfayatv" path="res://info_text.tres" id="2_x5gcp"]
 
-[node name="root" type="Node2D" node_paths=PackedStringArray("UI_contianer_root", "star_viewer_root", "viewport_star", "lbl_num_star_probes", "lbl_star_probe_travel_dist", "lbl_star_probe_replication_attempt_rate", "lbl_star_probe_replication_success_rate", "prgBar_add_interstellar_probe", "star_activity_log_container")]
+[node name="root" type="Node2D" unique_id=315447122 node_paths=PackedStringArray("UI_contianer_root", "star_viewer_root", "viewport_star", "lbl_num_star_probes", "lbl_star_probe_travel_dist", "lbl_star_probe_replication_attempt_rate", "lbl_star_probe_replication_success_rate", "prgBar_add_interstellar_probe", "star_activity_log_container")]
 script = ExtResource("1_qad3q")
 UI_contianer_root = NodePath("FoldableContainer")
 star_viewer_root = NodePath("FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer")
@@ -15,27 +15,27 @@ lbl_star_probe_replication_success_rate = NodePath("FoldableContainer/TabContain
 prgBar_add_interstellar_probe = NodePath("FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer/ProgressBar")
 star_activity_log_container = NodePath("FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/ScrollContainer/VBoxContainer")
 
-[node name="FoldableContainer" type="FoldableContainer" parent="."]
+[node name="FoldableContainer" type="FoldableContainer" parent="." unique_id=250040692]
 offset_left = 840.0
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="TabContainer" type="TabContainer" parent="FoldableContainer"]
+[node name="TabContainer" type="TabContainer" parent="FoldableContainer" unique_id=625418201]
 layout_mode = 2
 current_tab = 0
 
-[node name="STAR VIEWER" type="MarginContainer" parent="FoldableContainer/TabContainer"]
+[node name="STAR VIEWER" type="MarginContainer" parent="FoldableContainer/TabContainer" unique_id=694550353]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="VFlowContainer" type="VFlowContainer" parent="FoldableContainer/TabContainer/STAR VIEWER"]
+[node name="VFlowContainer" type="VFlowContainer" parent="FoldableContainer/TabContainer/STAR VIEWER" unique_id=1753814997]
 layout_mode = 2
 theme_override_constants/v_separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer" unique_id=2017753225]
 layout_mode = 2
 
-[node name="Interstellar Probes Label" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer"]
+[node name="Interstellar Probes Label" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer" unique_id=349709244]
 z_index = 1
 layout_mode = 2
 size_flags_horizontal = 0
@@ -43,238 +43,238 @@ size_flags_vertical = 0
 text = "INTERSTELLAR PROBES: 1 / 100"
 label_settings = ExtResource("2_x5gcp")
 
-[node name="ProgressBar" type="ProgressBar" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer"]
+[node name="ProgressBar" type="ProgressBar" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer" unique_id=104612235]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 value = 1.0
 show_percentage = false
 
-[node name="btn Replicate Probe" type="Button" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer"]
+[node name="btn Replicate Probe" type="Button" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer" unique_id=230823025]
 layout_mode = 2
 text = "REPLICATE PROBE"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer" unique_id=788540773]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="SubViewport" type="SubViewportContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2"]
+[node name="SubViewport" type="SubViewportContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2" unique_id=1536706615]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="star viewport" type="SubViewport" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/SubViewport"]
+[node name="star viewport" type="SubViewport" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/SubViewport" unique_id=167468784]
 handle_input_locally = false
 size = Vector2i(750, 750)
 render_target_update_mode = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2"]
+[node name="VBoxContainer" type="VBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2" unique_id=223397017]
 layout_mode = 2
 
-[node name="SubViewport2" type="SubViewportContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer"]
+[node name="SubViewport2" type="SubViewportContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer" unique_id=1663685579]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="planet viewport" type="SubViewport" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer/SubViewport2"]
+[node name="planet viewport" type="SubViewport" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer/SubViewport2" unique_id=1225010290]
 handle_input_locally = false
 size = Vector2i(250, 250)
 render_target_update_mode = 4
 
-[node name="lbl planet" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer"]
+[node name="lbl planet" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer" unique_id=1690698365]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "PLANET:"
 label_settings = ExtResource("2_x5gcp")
 
-[node name="lbl planet info" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer"]
+[node name="lbl planet info" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/HBoxContainer2/VBoxContainer" unique_id=2144340749]
 layout_mode = 2
 size_flags_horizontal = 0
 label_settings = ExtResource("2_x5gcp")
 
-[node name="lbl Star Activity Log" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer"]
+[node name="lbl Star Activity Log" type="Label" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer" unique_id=1322036963]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "STAR ACTIVITY LOG:"
 label_settings = ExtResource("2_x5gcp")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer" unique_id=1826543211]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/ScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="FoldableContainer/TabContainer/STAR VIEWER/VFlowContainer/ScrollContainer" unique_id=444432492]
 layout_mode = 2
 
-[node name="INTERSTELLAR PROBES" type="MarginContainer" parent="FoldableContainer/TabContainer"]
+[node name="INTERSTELLAR PROBES" type="MarginContainer" parent="FoldableContainer/TabContainer" unique_id=1313146499]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
 metadata/_tab_index = 1
 
-[node name="Grid Container" type="GridContainer" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES"]
+[node name="Grid Container" type="GridContainer" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES" unique_id=624478796]
 layout_mode = 2
 theme_override_constants/h_separation = 30
 columns = 2
 
-[node name="Flight Speed" type="Button" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container"]
+[node name="Flight Speed" type="Button" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container" unique_id=1651874377]
 layout_mode = 2
 text = "FLIGHT SPEED"
 alignment = 0
 
-[node name="lbl Flight Speed" type="Label" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container"]
+[node name="lbl Flight Speed" type="Label" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container" unique_id=486791136]
 layout_mode = 2
 text = "0.001c"
 label_settings = ExtResource("2_x5gcp")
 
-[node name="Replication Time" type="Button" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container"]
+[node name="Replication Time" type="Button" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container" unique_id=811242960]
 layout_mode = 2
 text = "REPLICATION TIME
 "
 alignment = 0
 
-[node name="lbl Rep Attempt Rate" type="Label" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container"]
+[node name="lbl Rep Attempt Rate" type="Label" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container" unique_id=135711106]
 layout_mode = 2
 text = "0.25 / SECOND"
 label_settings = ExtResource("2_x5gcp")
 
-[node name="Replication Chance" type="Button" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container"]
+[node name="Replication Chance" type="Button" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container" unique_id=433996979]
 layout_mode = 2
 text = "REPLICATION CHANCE"
 alignment = 0
 
-[node name="lbl Rep Success Rate" type="Label" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container"]
+[node name="lbl Rep Success Rate" type="Label" parent="FoldableContainer/TabContainer/INTERSTELLAR PROBES/Grid Container" unique_id=1171434138]
 layout_mode = 2
 text = "50%"
 label_settings = ExtResource("2_x5gcp")
 
-[node name="PLANETARY PROBES" type="MarginContainer" parent="FoldableContainer/TabContainer"]
+[node name="PLANETARY PROBES" type="MarginContainer" parent="FoldableContainer/TabContainer" unique_id=479596887]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
 metadata/_tab_index = 2
 
-[node name="Grid Container" type="GridContainer" parent="FoldableContainer/TabContainer/PLANETARY PROBES"]
+[node name="Grid Container" type="GridContainer" parent="FoldableContainer/TabContainer/PLANETARY PROBES" unique_id=29224723]
 layout_mode = 2
 theme_override_constants/h_separation = 30
 columns = 7
 
-[node name="Button" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=44067572]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button2" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button2" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=2077049646]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button3" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button3" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=500008445]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button4" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button4" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=2026530441]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button5" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button5" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1056276819]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button6" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button6" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=558060278]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button7" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button7" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=483652962]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button8" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button8" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1567371684]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button9" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button9" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=2046185888]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button10" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button10" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1983756271]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button11" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button11" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=923957896]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button12" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button12" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=776243263]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button13" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button13" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1464868780]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button14" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button14" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=806400751]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button15" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button15" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1551295137]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button16" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button16" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1827400912]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button17" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button17" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1805564083]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button18" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button18" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1051432567]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button19" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button19" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1883138830]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button20" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button20" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1101957190]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button21" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button21" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1540343609]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button22" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button22" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=414202190]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button23" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button23" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1791138338]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button24" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button24" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=212721344]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button25" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button25" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1823567282]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button26" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button26" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=732400901]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button27" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button27" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=240439483]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button28" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button28" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1888974448]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button29" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button29" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=1829772285]
 layout_mode = 2
 text = "UPGRADE"
 
-[node name="Button30" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container"]
+[node name="Button30" type="Button" parent="FoldableContainer/TabContainer/PLANETARY PROBES/Grid Container" unique_id=204065501]
 layout_mode = 2
 text = "UPGRADE"
 

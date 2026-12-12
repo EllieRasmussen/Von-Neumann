@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://b86rdqu3b1wko"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://b86rdqu3b1wko"]
 
 [ext_resource type="Texture2D" uid="uid://bqv23gt04377b" path="res://Images/star viewer/star_unscanned.png" id="1_girhy"]
 [ext_resource type="Texture2D" uid="uid://bgjsnl4fe758j" path="res://Images/star viewer/star_scanned.png" id="2_n8glk"]
@@ -24,7 +24,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_dclik")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]

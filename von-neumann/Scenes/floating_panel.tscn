@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://brwk4pa8s0p5w"]
+[gd_scene format=3 uid="uid://brwk4pa8s0p5w"]
 
 [ext_resource type="Script" uid="uid://b0sxfa4fqed5f" path="res://Scripts/floating_panel.gd" id="1_5ivhq"]
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://Themes/Classic95/Classic95.tres" id="2_ein6f"]
@@ -10,53 +10,53 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ein6f"]
 size = Vector2(261, 31)
 
-[node name="FloatingPanel" type="Node2D"]
+[node name="FloatingPanel" type="Node2D" unique_id=2052615765]
 script = ExtResource("1_5ivhq")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=240862083]
 offset_right = 300.0
 offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("2_ein6f")
 
-[node name="Panel" type="Panel" parent="PanelContainer"]
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=1021752709]
 texture_filter = 1
 layout_mode = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=649168219]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=38720444]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=241840155]
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2"]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1005219190]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=165421657]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=200842055]
 custom_minimum_size = Vector2(258, 0)
 layout_mode = 2
 
-[node name="Area2D" type="Area2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer"]
+[node name="Area2D" type="Area2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=1264616605]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D" unique_id=1612108204]
 z_index = 1
 position = Vector2(130.5, 15.5)
 shape = SubResource("RectangleShape2D_ein6f")
 
-[node name="ColorRect" type="ColorRect" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D"]
-clip_contents = true
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D" unique_id=102233888]
 custom_minimum_size = Vector2(294, 32)
+clip_contents = true
 mouse_filter = 2
 color = Color(0.63375676, 0.6337568, 0.63375676, 1)
 
-[node name="btn_close" type="TextureButton" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer"]
+[node name="btn_close" type="TextureButton" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=2145484456]
 layout_mode = 2
 texture_normal = ExtResource("3_3lyxl")
 texture_pressed = ExtResource("4_3ri1a")

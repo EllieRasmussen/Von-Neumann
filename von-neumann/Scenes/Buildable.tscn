@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bh6swu5ww5y8l"]
+[gd_scene format=3 uid="uid://bh6swu5ww5y8l"]
 
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://Themes/Classic95/Classic95.tres" id="1_j7g77"]
 [ext_resource type="StyleBox" uid="uid://bemy6i08bepqy" path="res://Resources/FactoryProject.tres" id="2_e544n"]
@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://biqvxi14optlr" path="res://Images/Resource imgs/solids_small.png" id="9_p2mig"]
 [ext_resource type="Texture2D" uid="uid://bcfe46tc4x87n" path="res://Images/Resource imgs/liquids_small.png" id="10_idwh1"]
 
-[node name="Buidable" type="VBoxContainer" node_paths=PackedStringArray("lbl_name", "panel", "texture_rect", "resources", "progress_bars", "icon_solids", "icon_solids_small", "icon_liquids", "icon_liquids_small", "icon_gasses", "icon_gasses_small", "prg_solids", "prg_liquids", "prg_gasses", "dim")]
+[node name="Buidable" type="VBoxContainer" unique_id=1187552638 node_paths=PackedStringArray("lbl_name", "panel", "texture_rect", "resources", "progress_bars", "icon_solids", "icon_solids_small", "icon_liquids", "icon_liquids_small", "icon_gasses", "icon_gasses_small", "prg_solids", "prg_liquids", "prg_gasses", "dim")]
 offset_right = 40.0
 offset_bottom = 40.0
 theme = ExtResource("1_j7g77")
@@ -32,36 +32,36 @@ prg_gasses = NodePath("HBoxContainer/VBoxContainer/prg_cost_gasses")
 dim = NodePath("Panel/TextureRect/dim")
 active = true
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1759164878]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_e544n")
 
-[node name="CenterContainer" type="CenterContainer" parent="Panel"]
+[node name="CenterContainer" type="CenterContainer" parent="Panel" unique_id=268479707]
 layout_mode = 0
 offset_top = 88.0
 offset_right = 128.0
 offset_bottom = 120.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/CenterContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/CenterContainer" unique_id=1036781991]
 layout_mode = 2
 
-[node name="icon solids" type="TextureRect" parent="Panel/CenterContainer/HBoxContainer"]
+[node name="icon solids" type="TextureRect" parent="Panel/CenterContainer/HBoxContainer" unique_id=1344957308]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("5_coefk")
 
-[node name="icon liquids" type="TextureRect" parent="Panel/CenterContainer/HBoxContainer"]
+[node name="icon liquids" type="TextureRect" parent="Panel/CenterContainer/HBoxContainer" unique_id=517784371]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("6_wy3b2")
 
-[node name="icon gasses" type="TextureRect" parent="Panel/CenterContainer/HBoxContainer"]
+[node name="icon gasses" type="TextureRect" parent="Panel/CenterContainer/HBoxContainer" unique_id=293013438]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("4_muj44")
 
-[node name="TextureRect" type="TextureRect" parent="Panel"]
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=98271918]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -76,7 +76,7 @@ offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="dim" type="ColorRect" parent="Panel/TextureRect"]
+[node name="dim" type="ColorRect" parent="Panel/TextureRect" unique_id=1612848430]
 visible = false
 z_index = 10
 layout_mode = 0
@@ -87,7 +87,7 @@ offset_bottom = 56.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.39215687)
 
-[node name="lbl_buildable_name" type="Label" parent="Panel/TextureRect/dim"]
+[node name="lbl_buildable_name" type="Label" parent="Panel/TextureRect/dim" unique_id=689052328]
 layout_mode = 0
 offset_right = 66.0
 offset_bottom = 31.999996
@@ -97,7 +97,7 @@ text = "DRILL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/TextureRect/dim"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/TextureRect/dim" unique_id=421035723]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 0
 offset_top = 44.0
@@ -105,39 +105,39 @@ offset_right = 64.0
 offset_bottom = 61.0
 alignment = 1
 
-[node name="texture_solids_small" type="TextureRect" parent="Panel/TextureRect/dim/HBoxContainer"]
+[node name="texture_solids_small" type="TextureRect" parent="Panel/TextureRect/dim/HBoxContainer" unique_id=433265142]
 layout_mode = 2
 texture = ExtResource("9_p2mig")
 
-[node name="texture_liquids_small" type="TextureRect" parent="Panel/TextureRect/dim/HBoxContainer"]
+[node name="texture_liquids_small" type="TextureRect" parent="Panel/TextureRect/dim/HBoxContainer" unique_id=2101670248]
 layout_mode = 2
 texture = ExtResource("10_idwh1")
 
-[node name="texture_gasses_small" type="TextureRect" parent="Panel/TextureRect/dim/HBoxContainer"]
+[node name="texture_gasses_small" type="TextureRect" parent="Panel/TextureRect/dim/HBoxContainer" unique_id=351728352]
 layout_mode = 2
 texture = ExtResource("8_twwfc")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=100116896]
 layout_mode = 2
 alignment = 1
 
-[node name="VBoxContainer" type="HBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=1677000393]
 layout_mode = 2
 alignment = 1
 
-[node name="prg_cost_solids" type="ProgressBar" parent="HBoxContainer/VBoxContainer"]
+[node name="prg_cost_solids" type="ProgressBar" parent="HBoxContainer/VBoxContainer" unique_id=1906097536]
 texture_filter = 1
 custom_minimum_size = Vector2(32, 8)
 layout_mode = 2
 show_percentage = false
 
-[node name="prg_cost_liquids" type="ProgressBar" parent="HBoxContainer/VBoxContainer"]
+[node name="prg_cost_liquids" type="ProgressBar" parent="HBoxContainer/VBoxContainer" unique_id=821354220]
 texture_filter = 1
 custom_minimum_size = Vector2(32, 8)
 layout_mode = 2
 show_percentage = false
 
-[node name="prg_cost_gasses" type="ProgressBar" parent="HBoxContainer/VBoxContainer"]
+[node name="prg_cost_gasses" type="ProgressBar" parent="HBoxContainer/VBoxContainer" unique_id=1915113464]
 texture_filter = 1
 custom_minimum_size = Vector2(32, 8)
 layout_mode = 2

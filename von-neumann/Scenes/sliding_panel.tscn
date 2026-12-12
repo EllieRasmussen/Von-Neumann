@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://l3mjnc4kuqr0"]
+[gd_scene format=3 uid="uid://l3mjnc4kuqr0"]
 
 [ext_resource type="Script" uid="uid://dv2rfwese8wmc" path="res://Scripts/sliding_panel.gd" id="1_cquve"]
 [ext_resource type="Texture2D" uid="uid://djxdwoqe1ox7a" path="res://Images/arrow button/arrow_left_normal.png" id="2_a1r24"]
@@ -6,11 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://oras2lgmtmk0" path="res://Images/arrow button/arrow_left_hovered.png" id="4_2r38j"]
 [ext_resource type="Texture2D" uid="uid://cnl5hfpbl78uq" path="res://Images/arrow button/arrow_left_disabled.png" id="5_2ej7c"]
 
-[node name="SlidingPanel" type="Node2D"]
+[node name="SlidingPanel" type="Node2D" unique_id=909613023]
 script = ExtResource("1_cquve")
 dir = 2
 
-[node name="button" type="TextureButton" parent="."]
+[node name="button" type="TextureButton" parent="." unique_id=106056174]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -31,7 +31,7 @@ texture_pressed = ExtResource("3_bjkco")
 texture_hover = ExtResource("4_2r38j")
 texture_disabled = ExtResource("5_2ej7c")
 
-[node name="panel_container" type="PanelContainer" parent="."]
+[node name="panel_container" type="PanelContainer" parent="." unique_id=45815841]
 offset_right = 450.0
 offset_bottom = 1080.0
 

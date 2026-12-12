@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://bkp2flljaqrs"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bkp2flljaqrs"]
 
 [ext_resource type="Texture2D" uid="uid://b06tepcw2yu3b" path="res://Themes/Classic95/Styles/Button/DropDownDisabled.png" id="1"]
 

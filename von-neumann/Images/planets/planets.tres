@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=32 format=3 uid="uid://py6n3isrgo5b"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://py6n3isrgo5b"]
 
 [ext_resource type="Texture2D" uid="uid://golymp6erq48" path="res://Images/planets/batch 1/Planet0.png" id="1_j827r"]
 [ext_resource type="Texture2D" uid="uid://bp12pvepbomic" path="res://Images/planets/batch 1/Planet1.png" id="2_lhjal"]
@@ -128,7 +128,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("31_o1gga")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]

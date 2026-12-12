@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://dygx7je0yh5k"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dygx7je0yh5k"]
 
 [ext_resource type="Texture2D" uid="uid://crfan0begoum4" path="res://Themes/Classic95/Styles/Button/Focused.png" id="1_q3lk5"]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cqkxsapv4vpfh"]
+[gd_scene format=3 uid="uid://cqkxsapv4vpfh"]
 
 [ext_resource type="Script" uid="uid://dvp10iinieqa1" path="res://Scripts/floating_panel_planet.gd" id="1_j2jc1"]
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://Themes/Classic95/Classic95.tres" id="2_j2jc1"]
@@ -14,7 +14,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ein6f"]
 size = Vector2(538, 32)
 
-[node name="FloatingPanel" type="Node2D" node_paths=PackedStringArray("texture_planet_sprite", "lbl_solids", "lbl_liquids", "lbl_gasses", "prg_drill_solids", "prg_drill_liquids", "prg_drill_gasses", "lbl_planet_extractors", "progbar_planet_next_extraction")]
+[node name="FloatingPanel" type="Node2D" unique_id=1402263175 node_paths=PackedStringArray("texture_planet_sprite", "lbl_solids", "lbl_liquids", "lbl_gasses", "prg_drill_solids", "prg_drill_liquids", "prg_drill_gasses", "lbl_planet_extractors", "progbar_planet_next_extraction")]
 script = ExtResource("1_j2jc1")
 texture_planet_sprite = NodePath("PanelContainer/VBoxContainer/panel_root/TextureRect")
 lbl_solids = NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer/HBoxContainer2/lbl_solids")
@@ -26,42 +26,42 @@ prg_drill_gasses = NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContain
 lbl_planet_extractors = NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/lbl drills")
 progbar_planet_next_extraction = NodePath("PanelContainer/VBoxContainer/panel_root/VBoxContainer/prg_auto_drill")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1455868208]
 offset_right = 558.0
 offset_bottom = 306.0
 mouse_filter = 2
 theme = ExtResource("2_j2jc1")
 
-[node name="Panel" type="Panel" parent="PanelContainer"]
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=2040563151]
 texture_filter = 1
 layout_mode = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2083834596]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1236814249]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1334932582]
 custom_minimum_size = Vector2(505, 32)
 layout_mode = 2
 
-[node name="Area2D" type="Area2D" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="Area2D" type="Area2D" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=556079820]
 z_index = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelContainer/VBoxContainer/HBoxContainer/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelContainer/VBoxContainer/HBoxContainer/Area2D" unique_id=1810414312]
 z_index = 1
 position = Vector2(269, 16)
 shape = SubResource("RectangleShape2D_ein6f")
 
-[node name="ColorRect" type="ColorRect" parent="PanelContainer/VBoxContainer/HBoxContainer/Area2D"]
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/VBoxContainer/HBoxContainer/Area2D" unique_id=966983156]
 offset_right = 541.0
 offset_bottom = 32.0
 mouse_filter = 2
 color = Color(0.63375676, 0.6337568, 0.63375676, 1)
 
-[node name="btn_close" type="TextureButton" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="btn_close" type="TextureButton" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1808196653]
 z_index = 2
 layout_mode = 2
 texture_normal = ExtResource("3_j2jc1")
@@ -69,125 +69,125 @@ texture_pressed = ExtResource("4_e3dcn")
 texture_hover = ExtResource("5_c7iov")
 texture_disabled = ExtResource("6_qfckw")
 
-[node name="panel_root" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+[node name="panel_root" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1695832]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root" unique_id=498827679]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root"]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root" unique_id=1047478915]
 texture_filter = 1
 custom_minimum_size = Vector2(250, 250)
 layout_mode = 2
 texture = ExtResource("7_j2jc1")
 stretch_mode = 4
 
-[node name="MarginContainer3" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root"]
+[node name="MarginContainer3" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root" unique_id=858236437]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root" unique_id=1764713626]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer" unique_id=1699380473]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer" unique_id=1441629692]
 layout_mode = 2
 
-[node name="btn_drill_solids" type="Button" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer/HBoxContainer2"]
+[node name="btn_drill_solids" type="Button" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1296323022]
 texture_filter = 1
 layout_mode = 2
 text = "DRILL"
 
-[node name="texture_solids" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer/HBoxContainer2"]
+[node name="texture_solids" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1585284895]
 layout_mode = 2
 texture = ExtResource("8_qfckw")
 
-[node name="lbl_solids" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer/HBoxContainer2"]
+[node name="lbl_solids" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=152159594]
 layout_mode = 2
 text = "Solids: x1.0"
 
-[node name="prg_drill_solids" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer"]
+[node name="prg_drill_solids" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer" unique_id=285390761]
 texture_filter = 1
 layout_mode = 2
 show_percentage = false
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer" unique_id=571233594]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2" unique_id=1578426843]
 layout_mode = 2
 
-[node name="btn_drill_liquids" type="Button" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="btn_drill_liquids" type="Button" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=1141745322]
 texture_filter = 1
 layout_mode = 2
 text = "DRILL"
 
-[node name="texture_liquids" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="texture_liquids" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=569170225]
 layout_mode = 2
 texture = ExtResource("9_6iga2")
 
-[node name="lbl_liquids" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="lbl_liquids" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=1898797085]
 layout_mode = 2
 text = "Liquids: x1.0"
 
-[node name="prg_drill_liquids" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2"]
+[node name="prg_drill_liquids" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer2" unique_id=19055426]
 texture_filter = 1
 layout_mode = 2
 show_percentage = false
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+[node name="VBoxContainer3" type="VBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer" unique_id=1118199028]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3" unique_id=1251905825]
 layout_mode = 2
 
-[node name="btn_drill_gasses" type="Button" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3/HBoxContainer2"]
+[node name="btn_drill_gasses" type="Button" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=326008210]
 texture_filter = 1
 layout_mode = 2
 text = "DRILL"
 
-[node name="texture_gasses" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3/HBoxContainer2"]
+[node name="texture_gasses" type="TextureRect" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=304514723]
 layout_mode = 2
 texture = ExtResource("10_gcog7")
 
-[node name="lbl_gasses" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3/HBoxContainer2"]
+[node name="lbl_gasses" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=339929452]
 layout_mode = 2
 text = "Liquids: x1.0"
 
-[node name="prg_drill_gasses" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3"]
+[node name="prg_drill_gasses" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer/VBoxContainer3" unique_id=1466885276]
 texture_filter = 1
 layout_mode = 2
 show_percentage = false
 
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer" unique_id=290960733]
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
 
-[node name="lbl drills" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+[node name="lbl drills" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer" unique_id=1702418990]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Drills: "
 
-[node name="lbl_drilling_x_per_y" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+[node name="lbl_drilling_x_per_y" type="Label" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer" unique_id=354590923]
 layout_mode = 2
 text = "Drilling 1 every 1 seconds"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="prg_auto_drill" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer"]
+[node name="prg_auto_drill" type="ProgressBar" parent="PanelContainer/VBoxContainer/panel_root/VBoxContainer" unique_id=655598212]
 texture_filter = 1
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 show_percentage = false
 
-[node name="MarginContainer4" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root"]
+[node name="MarginContainer4" type="MarginContainer" parent="PanelContainer/VBoxContainer/panel_root" unique_id=2112874241]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 
-[node name="MarginContainer5" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+[node name="MarginContainer5" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1566419242]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 

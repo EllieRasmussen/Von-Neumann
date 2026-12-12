@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://dmbx04csi10wu"]
+[gd_scene format=3 uid="uid://dmbx04csi10wu"]
 
 [ext_resource type="Script" uid="uid://cmwwlm2a8xp1w" path="res://Scripts/game.gd" id="1_ebmjs"]
 
-[node name="Game" type="Node2D" node_paths=PackedStringArray("cam")]
+[node name="Game" type="Node2D" unique_id=501276750 node_paths=PackedStringArray("cam")]
 script = ExtResource("1_ebmjs")
-cam = NodePath("Camera2D")
 cam_speed = 10000.0
+cam = NodePath("Camera2D")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=876916440]
 offset = Vector2(960, 540)

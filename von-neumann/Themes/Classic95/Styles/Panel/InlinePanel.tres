@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://ca8dgfkttda6q"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://ca8dgfkttda6q"]
 
 [ext_resource type="Texture2D" uid="uid://dayp4wyar0ep7" path="res://Themes/Classic95/Styles/Panel/InlinePanel.png" id="1"]
 

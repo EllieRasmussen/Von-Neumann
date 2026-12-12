@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://wwy8u4ijsys1"]
+[gd_scene format=3 uid="uid://wwy8u4ijsys1"]
 
 [ext_resource type="Script" uid="uid://dpm4chu7gfugg" path="res://Scripts/floating_panel_star.gd" id="1_5i0ul"]
 [ext_resource type="Theme" uid="uid://bi54ign8ggomc" path="res://Themes/Classic95/Classic95.tres" id="2_5i0ul"]
@@ -11,7 +11,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ein6f"]
 size = Vector2(261, 31)
 
-[node name="FloatingPanel" type="Node2D" node_paths=PackedStringArray("lbl_unscanned", "lbl_planets", "lbl_solids", "lbl_liquids", "lbl_gasses")]
+[node name="FloatingPanel" type="Node2D" unique_id=2117743814 node_paths=PackedStringArray("lbl_unscanned", "lbl_planets", "lbl_solids", "lbl_liquids", "lbl_gasses")]
 script = ExtResource("1_5i0ul")
 lbl_unscanned = NodePath("PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned/lbl_unscanned")
 lbl_planets = NodePath("PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned/lbl_num_planets")
@@ -19,86 +19,86 @@ lbl_solids = NodePath("PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer 
 lbl_liquids = NodePath("PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned/lbl_liquids")
 lbl_gasses = NodePath("PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned/lbl_gasses")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2049186028]
 offset_right = 300.0
 offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("2_5i0ul")
 
-[node name="Panel" type="Panel" parent="PanelContainer"]
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=810989943]
 texture_filter = 1
 layout_mode = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=390082452]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=2026993985]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1346018021]
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2"]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1469459320]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1268485368]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=2066023555]
 custom_minimum_size = Vector2(258, 0)
 layout_mode = 2
 
-[node name="Area2D" type="Area2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer"]
+[node name="Area2D" type="Area2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=2024929154]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D" unique_id=133410136]
 z_index = 1
 position = Vector2(130.5, 15.5)
 shape = SubResource("RectangleShape2D_ein6f")
 
-[node name="ColorRect" type="ColorRect" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D"]
-clip_contents = true
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer/Area2D" unique_id=1880539137]
 custom_minimum_size = Vector2(294, 32)
+clip_contents = true
 mouse_filter = 2
 color = Color(0.63375676, 0.6337568, 0.63375676, 1)
 
-[node name="btn_close" type="TextureButton" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer"]
+[node name="btn_close" type="TextureButton" parent="PanelContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=2096196874]
 layout_mode = 2
 texture_normal = ExtResource("3_wtsjf")
 texture_pressed = ExtResource("4_f583q")
 texture_hover = ExtResource("5_y25bj")
 texture_disabled = ExtResource("6_wi1fm")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1458800721]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=907332995]
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("7_5i0ul")
 expand_mode = 2
 
-[node name="VBoxContainer scanned" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="VBoxContainer scanned" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2076620124]
 layout_mode = 2
 
-[node name="lbl_unscanned" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned"]
+[node name="lbl_unscanned" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned" unique_id=794481648]
 visible = false
 layout_mode = 2
 text = "[ Star has not been scanned ]"
 
-[node name="lbl_num_planets" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned"]
+[node name="lbl_num_planets" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned" unique_id=332678996]
 layout_mode = 2
 text = "Planets: 1 million"
 
-[node name="lbl_solids" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned"]
+[node name="lbl_solids" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned" unique_id=909393648]
 layout_mode = 2
 text = "Solids: 10"
 
-[node name="lbl_liquids" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned"]
+[node name="lbl_liquids" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned" unique_id=2055185578]
 layout_mode = 2
 text = "Liquids: 10"
 
-[node name="lbl_gasses" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned"]
+[node name="lbl_gasses" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer scanned" unique_id=572639290]
 layout_mode = 2
 text = "Gasses: 10"
 
